@@ -1,0 +1,426 @@
+/* Importando as fontes */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Pacifico&display=swap');
+
+/* --- Variáveis de Cores e Estilos --- */
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #ffe66d;
+    --text-light: #f4f4f4;
+    --text-dark: #222222;
+    --background-dark: #1a1a1a;
+    --card-bg-dark: #2a2a2a;
+    --border-color: #444444;
+    --gradient-accent: linear-gradient(90deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    --font-heading: 'Pacifico', cursive;
+    --font-body: 'Montserrat', sans-serif;
+}
+
+/* --- Estilo Geral --- */
+body {
+    font-family: var(--font-body);
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    margin: 0;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.1;
+    z-index: -1;
+}
+
+/* --- Cabeçalho e Navegação --- */
+header {
+    background-color: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+nav h1 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+    transition: all 0.3s ease;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--secondary-color);
+    transition: width 0.3s ease-out;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* Estilo do botão de menu (mobile) */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--text-light);
+}
+
+/* --- Conteúdo Principal e Seções --- */
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 8rem 0;
+    background: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.8)), url('https://via.placeholder.com/1500x700/333333/ffffff?text=Sua+Foto+Principal') no-repeat center center/cover;
+    background-attachment: fixed;
+    border-radius: 15px;
+    margin-top: 2rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero h2 {
+    font-family: var(--font-heading);
+    font-size: 3.8rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-light);
+    opacity: 0.9;
+}
+
+.content-section {
+    padding: 6rem 0;
+    text-align: center;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.content-section:last-of-type {
+    border-bottom: none;
+}
+
+.content-section h3 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.content-section h3::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    width: 60%;
+    height: 3px;
+    background: var(--gradient-accent);
+    border-radius: 5px;
+}
+
+/* Seção de Encerramento (Nossa Tribo) */
+.our-friends {
+    padding: 6rem 0;
+    text-align: center;
+    border-bottom: none;
+}
+
+.our-friends h3 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+}
+
+.closing-message {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.closing-message img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 2rem;
+    border: 3px solid var(--secondary-color);
+}
+
+.closing-message p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* --- Seção de Momentos Especiais --- */
+.special-moments {
+    padding: 6rem 0;
+    text-align: center;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.special-moments h3 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 2.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.special-moments h3::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    width: 60%;
+    height: 3px;
+    background: var(--gradient-accent);
+    border-radius: 5px;
+}
+
+.moments-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 3rem;
+}
+
+.moment-card {
+    background-color: var(--card-bg-dark);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    width: 300px;
+    transition: all 0.4s ease;
+    border: 1px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+.moment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    transform: skewX(-30deg);
+    transition: 0.5s;
+}
+
+.moment-card:hover::before {
+    left: 100%;
+}
+
+.moment-card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 230, 109, 0.4);
+}
+
+.moment-card img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.moment-card:hover img {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 20px rgba(255, 230, 109, 0.7);
+}
+
+.moment-card h4 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin: 0 0 0.8rem;
+}
+
+.moment-card p {
+    color: var(--text-light);
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* --- Galeria de Fotos --- */
+.photo-gallery {
+    padding: 6rem 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.08) rotate(3deg);
+    border-color: var(--secondary-color);
+    box-shadow: 0 6px 25px rgba(255, 230, 109, 0.5);
+    z-index: 1;
+}
+
+/* --- Rodapé --- */
+footer {
+    background-color: var(--card-bg-dark);
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 6rem;
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+}
+
+footer p {
+    margin: 0;
+    color: #aaaaaa;
+    font-size: 1rem;
+}
+
+/* =================================
+   || MEDIA QUERY PARA CELULARES ||
+   =================================
+*/
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    nav h1 {
+        text-align: center;
+        width: 100%;
+    }
+
+    /* Oculta o menu de navegação em telas pequenas por padrão */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    /* Estilo do menu quando ele está ativo */
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+    }
+
+    .hero {
+        padding: 4rem 0;
+        background-attachment: scroll; /* Desativa o parallax em mobile */
+    }
+
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+
+    .hero p {
+        font-size: 1rem;
+    }
+
+    .content-section {
+        padding: 3rem 0;
+    }
+
+    .content-section h3 {
+        font-size: 2rem;
+    }
+
+    .moments-grid, .friends-grid, .gallery-grid {
+        gap: 1.5rem;
+        grid-template-columns: 1fr;
+    }
+}
